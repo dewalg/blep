@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blep Privacy Policy</title>
+<!--
+  Public privacy policy for Blep (App Store name "Blep Stickers"). Host this file as is.
+  Keep it in step with the app: StickerCore/TelemetryEvent.swift (what is sent),
+  Shared/Telemetry.swift and both PrivacyInfo.xcprivacy files (see AGENTS.md, Shipping).
+-->
+<style>
+  :root {
+    --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --accent: #6a32e0;
+    --card: #f5f3ff; --rule: #e5e5ea;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --text: #f5f5f7; --muted: #a1a1a6; --accent: #b79bff;
+      --card: #1c1630; --rule: #2c2c2e;
+      color-scheme: dark;
+    }
+  }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 1.2em 0 0.2em; }
+  h2 { font-size: 1.25rem; margin: 2em 0 0.4em; padding-top: 1em; border-top: 1px solid var(--rule); }
+  .date { color: var(--muted); margin: 0 0 1.5em; }
+  .summary { background: var(--card); border-radius: 14px; padding: 4px 20px; }
+  .summary li { margin: 0.6em 0; }
+  a { color: var(--accent); }
+  ul { padding-left: 1.2em; }
+  li { margin: 0.35em 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Blep Privacy Policy</h1>
+<p class="date">Effective December 22, 2026</p>
+
+<p>Blep (on the App Store as “Blep Stickers”) turns the faces in your photos into stickers
+for Messages. It is made by Dewal Gupta (“we”). This policy explains what Blep does with your
+information.</p>
+
+<div class="summary">
+<ul>
+  <li><strong>Your photos never leave your iPhone.</strong> Blep finds faces and makes
+    stickers entirely on your device.</li>
+  <li><strong>We never receive your photos, stickers, faces, or the names you give
+    people.</strong></li>
+  <li>Blep sends <strong>anonymous usage statistics and crash reports</strong> so we can
+    improve it. They aren’t linked to you and are never used for advertising or tracking.</li>
+</ul>
+</div>
+
+<h2>Your photos</h2>
+<p>With your permission, Blep reads your photo library to find faces and cut them out as
+stickers. Everything happens on your iPhone, using Apple’s built-in frameworks and models
+included in the app: finding faces, cutting them out, grouping stickers by person, and
+picking out fun expressions. For very small photos Blep also uses a model from Apple that
+makes them sharper; iOS downloads that model from Apple the first time it’s needed, and your
+photos stay on your iPhone.</p>
+<p>Blep reads only photos already stored on your iPhone; it never downloads photos from
+iCloud. When your iPhone keeps the full-size version of a photo in iCloud (Optimize iPhone
+Storage), Blep uses the smaller copy stored on your iPhone instead. You can give Blep access to
+only some of your photos, and change or remove its access at any time in Settings → Privacy
+&amp; Security → Photos.</p>
+
+<h2>What Blep keeps on your iPhone</h2>
+<p>Blep stores the following only on your iPhone, in storage shared by the Blep app and its
+Messages extension:</p>
+<ul>
+  <li>the stickers it makes, and the faces it turned down (so you can add them back);</li>
+  <li>face data used to group stickers: numbers that describe how a face looks, used to put
+    stickers of the same person together and to stack near-identical stickers. This data is
+    used only for grouping, never to find out who someone is;</li>
+  <li>the names you give people, your favorites, hidden stickers, and when you last sent
+    each sticker (for Recents);</li>
+  <li>the scan’s progress and a diagnostic log, which contain no photos or names.</li>
+</ul>
+<p>None of this is sent to us, and only stickers you choose to send or share go to anyone else.
+Deleting stickers or people in Blep removes them; deleting the app removes everything it stored.</p>
+
+<h2>Stickers you send</h2>
+<p>When you send a sticker, Apple’s Messages app sends it like any other image, to the people
+you choose. Blep doesn’t see your conversations or your contacts.</p>
+
+<h2>Stickers you share with other Blep users</h2>
+<p>When you choose stickers and tap Share, Blep puts them in a file that you send yourself, with
+Messages, AirDrop or another app. It goes to the people you choose, never to us. The file holds the
+sticker images, which of them show the same person or come from the same photo, whether an
+expression was changed, and a code by which Blep knows a sticker it already has. It does not hold names, face data, dates or your photos. It is encrypted so
+that it opens in Blep; anyone you send it to, or who gets it from them, can open it with Blep.</p>
+<p>When you open such a file, Blep compares the faces on its stickers with those in your library,
+only on your iPhone, to suggest who they show. Nothing is added until you tap Add.</p>
+
+<h2>Anonymous usage statistics and diagnostics</h2>
+<p>Blep uses <a href="https://telemetrydeck.com">TelemetryDeck</a>, a privacy-focused
+analytics service, to understand how the app is used and to find problems. It sends:</p>
+<ul>
+  <li><strong>Usage events</strong>, such as: the app or Messages was opened; a scan started
+    or finished, with how many stickers it made, how many of its photos were small copies of
+    photos in iCloud, and how many faces it turned down and why;
+    a sticker was sent, copied, favorited, hidden, moved or deleted; a person was renamed (only
+    that it happened, never the name).</li>
+  <li><strong>Sticker editing</strong>: that you opened a sticker’s page or changed its
+    expression or colors, which of Blep’s built-in reactions and which sliders you used, whether
+    it worked and you saved it, and roughly how long it took. Never the picture, the slider values, or
+    the emoji you pick for a reaction of your own (only that you saved one).</li>
+  <li><strong>Sharing stickers with another Blep user</strong>: that you shared stickers as a
+    file or added ones you received, roughly how many, whether it went through Messages,
+    AirDrop, Mail, Files or something else, and whether it worked. Never the stickers, or who they went to
+    or came from.</li>
+  <li><strong>First-launch steps</strong>: after you install Blep, which of the first steps
+    you reached (for example, the welcome screen, your answer to the photo access question,
+    your first sticker, your first sticker sent) and roughly how long each took, as ranges
+    such as “1 to 4 minutes”.</li>
+  <li><strong>Library totals</strong>, such as how many stickers and people you have, mostly
+    as rough ranges rather than exact numbers.</li>
+  <li><strong>Photo sizes</strong>: once per app version, for a small random sample of your
+    photos, their size in pixels, whether the full-size version is on your iPhone, and the size
+    of the copy kept on it. Never the photos themselves, their dates or anything that
+    identifies them.</li>
+  <li><strong>Diagnostics</strong> from Apple’s MetricKit: errors, crash reports (where in
+    Blep’s code a crash happened), moments the app froze, and how often iOS closed the app,
+    for example for using too much memory.</li>
+  <li><strong>General device and app information</strong>: device model, iOS version, screen
+    size, app version, language, region and time zone, display and accessibility settings
+    (such as Dark Mode or text size), and how often and how long the app is used.</li>
+  <li><strong>A random identifier</strong> created the first time Blep runs on your iPhone, so
+    that events from the same iPhone can be counted together. It isn’t your Apple ID, name,
+    email or a device identifier, and it is hashed on your iPhone before it is sent. It is kept
+    in your iPhone’s keychain, so it stays the same if you delete and reinstall Blep; it isn’t
+    synced to iCloud or moved to a new iPhone.</li>
+</ul>
+<p>These statistics never include photos, stickers, faces or face data, names, contacts,
+messages, or identifiers of your photos. They aren’t linked to your identity, aren’t used
+to track you across apps or websites, aren’t used for advertising, and aren’t sold.
+TelemetryDeck processes them for us; see
+<a href="https://telemetrydeck.com/privacy/">TelemetryDeck’s privacy policy</a>.</p>
+
+<h2>TestFlight</h2>
+<p>If you test Blep through Apple’s TestFlight, Apple shares some information with us under
+TestFlight’s terms, such as the email address you were invited with, which build you
+installed, and any feedback, screenshots and crash reports you choose to send. Apple’s
+privacy policy applies to TestFlight.</p>
+
+<h2>Children</h2>
+<p>Blep is not directed at children under 13, and we don’t knowingly collect personal
+information from children.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we change this policy, we’ll update this page and its effective date. If a change
+affects what Blep collects, we’ll say so in the app’s release notes.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy? Email <a href="mailto:dewalgupta+blep@gmail.com">dewalgupta+blep@gmail.com</a>.</p>
+</main>
+</body>
+</html>
