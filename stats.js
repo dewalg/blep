@@ -1,4 +1,4 @@
-// Counts visits with TelemetryDeck: the page, where the visitor came from, and taps on Get Blep. No cookies and nothing
+// Counts visits with TelemetryDeck: the page, where the visitor came from, and taps on Install Blep. No cookies and nothing
 // kept in the browser; TelemetryDeck tells visitors apart for one day only (privacy.html, "This website").
 // Not in privacy.html: the app shows that page too.
 //

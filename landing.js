@@ -1,4 +1,4 @@
-// The two things to try on the landing page: a conversation to send stickers in, and the expression dial. Everything is
+// The two things to try on the landing page: the expressions, and a conversation to send stickers in. Everything is
 // made up (scripts/make-demo-cast.sh), and nothing typed or tapped here goes anywhere but stats.js's two "tried it" counts.
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,7 +28,7 @@
 
   const people = {
     Favorites: ["sam-laughing", "maya-heart_eyes", "leo-star_struck", "jess-shocked", "kai-crying", "sam-cool", "maya-kiss", "leo-angry"],
-    Sam: ["sam-original", "sam-shocked", "sam-pleading", "sam-wink", "sam-sleepy", "sam-grimace", "sam-zany", "sam-skeptical"],
+    Sam: ["sam-original", "sam-shocked", "sam-pleading", "sam-wink", "sam-crying", "sam-grimace", "sam-zany", "sam-skeptical"],
     Maya: ["maya-original", "maya-laughing", "maya-shocked", "maya-angry", "maya-wow", "maya-zany", "maya-crying", "maya-cool"],
     Leo: ["leo-original", "leo-laughing", "leo-unamused", "leo-crying", "leo-cool", "leo-wink", "leo-kiss", "leo-star_struck"],
     Jess: ["jess-original", "jess-wink", "jess-heart_eyes", "jess-sleepy", "jess-angry", "jess-zany", "jess-shocked"],
@@ -72,7 +72,6 @@
 
   function send(sticker, tile) {
     const picture = make("img", { src: art(sticker), alt: `Sticker of ${describe(sticker)}` });
-    picture.height = 112;
     add(make("div", { className: "said me sticker" }, picture));
     fly(tile, picture);
     if (++sent === 1) say("Site.stickerTapped");
@@ -95,7 +94,7 @@
       shownLink = true;
       answering = setTimeout(() => {
         const link = make("a", { href: document.querySelector("[data-get]").href },
-          make("img", { src: "art/preview.jpg", alt: "", width: 1200, height: 630 }), make("span", {}, "Get Blep", make("small", { textContent: "testflight.apple.com" })));
+          make("img", { src: "art/preview.jpg", alt: "", width: 1200, height: 630 }), make("span", {}, "Install Blep", make("small", { textContent: "testflight.apple.com" })));
         link.dataset.get = "chat";
         add(make("div", { className: "said me link" }, link));
       }, 700);
@@ -118,46 +117,49 @@
     return button;
   }));
   show("Favorites");
+  thread.scrollTop = thread.scrollHeight;
 
-  // MARK: The expression dial
+  // MARK: The expressions
 
-  const faces = document.getElementById("faces"), stage = faces.querySelector(".stage img"), dial = faces.querySelector(".dial");
-  const names = Object.keys(reactions);
-  let current = 0, touched = false;
-  dial.replaceChildren(...names.map((name, index) => {
+  const faces = document.getElementById("faces"), face = faces.querySelector(".face"), dial = faces.querySelector(".dial");
+  const names = ["laughing", "crying", "shocked", "heart_eyes"];
+  let touched = false;
+  function wear(name) {
+    for (const button of dial.children) button.setAttribute("aria-pressed", button.dataset.name === name);
+    const src = art(`sam-${name}`);
+    if (face.getAttribute("src") === src) return;
+    face.src = src;
+    face.alt = describe(`sam-${name}`);
+    if (!still.matches) face.animate([{ transform: "scale(0.9) rotate(-3deg)" }, { transform: "scale(1.05)", offset: 0.6 }, {}], { duration: 220 });
+  }
+  dial.replaceChildren(...names.map(name => {
     const button = make("button", { type: "button", textContent: reactions[name][0] });
+    button.dataset.name = name;
     button.setAttribute("aria-label", nameOf(name).replace("_", " "));
-    button.setAttribute("aria-pressed", index === 0);
-    button.onclick = () => { tried(); turn(index); };
+    button.onclick = () => {
+      if (!touched) say("Site.expressionTried");
+      touched = true;
+      wear(name);
+    };
     return button;
   }));
-  const step = () => dial.children[1].offsetLeft - dial.children[0].offsetLeft;
-  const turn = index => dial.scrollTo({ left: index * step(), behavior: still.matches ? "auto" : "smooth" });
-  function tried() {
-    if (!touched) say("Site.expressionTried");
-    touched = true;
+  wear("heart_eyes");
+  // Once around by itself, to show that it does, back to where it was.
+  if (!still.matches) {
+    Promise.all(names.map(name => Object.assign(new Image(), { src: art(`sam-${name}`) }).decode())).then(() =>
+      names.forEach((name, index) => setTimeout(() => { if (!touched) wear(name); }, 900 * (index + 1))), () => {});
   }
-  dial.addEventListener("scroll", () => {
-    const index = Math.max(0, Math.min(names.length - 1, Math.round(dial.scrollLeft / step())));
-    if (index === current) return;
-    dial.children[current].setAttribute("aria-pressed", false);
-    dial.children[index].setAttribute("aria-pressed", true);
-    current = index;
-    stage.src = art(`sam-${names[index]}`);
-    stage.alt = describe(`sam-${names[index]}`);
-    if (!still.matches) stage.animate([{ transform: "scale(0.93) rotate(-2deg)" }, { transform: "scale(1.03)", offset: 0.6 }, {}], { duration: 220 });
-  }, { passive: true });
-  for (const event of ["pointerdown", "wheel"]) dial.addEventListener(event, tried, { passive: true });
 
-  // The faces are fetched as the section comes near, and the dial turns once by itself to show that it does.
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    for (const name of names) new Image().src = art(`sam-${name}`);
-  }, { rootMargin: "900px" }).observe(faces);
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    setTimeout(() => { if (!touched) turn(names.indexOf("heart_eyes")); }, 500);
-  }, { threshold: 0.7 }).observe(faces);
+  // MARK: The header's button
+
+  const header = document.querySelector("header"), headerButton = header.querySelector(".button");
+  const buttons = document.querySelectorAll('[data-get="top"], [data-get="bottom"]'), seen = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) seen[entry.isIntersecting ? "add" : "delete"](entry.target);
+    headerButton.inert = seen.size > 0;
+  }, { rootMargin: "-48px 0px 0px" });
+  for (const button of buttons) observer.observe(button);
+  const place = () => header.classList.toggle("away", scrollY > 6);
+  addEventListener("scroll", place, { passive: true });
+  place();
 })();
