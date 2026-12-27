@@ -22,7 +22,8 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-/* The landing page: the pitch with its three selling points on the first screen, the demo, then the button again. Blep's
+/* The landing page: the pitch with its three selling points on the first screen, how it works in three steps that end in the
+   demo, then the button again. Blep's
    colours (Shared/Theme.swift), one per section and the same in light and dark mode: thick outlines, hard shadows, rays only
    at the top. Phones first: all three points have to fit on the first screen of the smallest one, with the browser's bars in
    the way (Safari shows 699 px of page on a 390 × 844 iPhone, 580 px on iPhone Duo's outer screen; other apps' browsers less). The headings are pictures of the app's typeface (scripts/make-site-art.swift). */
@@ -100,6 +101,43 @@ header .button[inert] { opacity: 0; }
 .lock img { position: absolute; top: 3px; height: 58px; width: auto; }
 .lock img:first-child { left: 1px; rotate: -10deg; }
 .lock img:nth-child(2) { right: 0; rotate: 10deg; }
+
+/* How it works: a dotted path from step to step and into the phone, where the last one happens */
+.how { gap: 26px; }
+.how h2 { margin-bottom: 22px; }
+.how h2 img { height: clamp(38px, 11.5vw, 64px); }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 28px; }
+.steps li { counter-increment: step; position: relative; padding-left: 52px; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: -4px; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--purple); color: #fff; font-size: 18px; font-weight: 800; line-height: 36px; text-align: center;
+}
+.steps li::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: -18px; border-left: 4px dotted var(--purple); }
+.steps h3 { margin: 0 0 4px; }
+.steps h3 img { height: 26px; }
+.steps p { margin: 0; line-height: 1.4; }
+.card { margin-top: 13px; border: 3px solid var(--deep); border-radius: 22px; box-shadow: 4px 5px 0 var(--ink); overflow: hidden; }
+.scanning { padding: 13px 14px 11px; color: #fff; text-align: center; background: repeating-conic-gradient(from 6deg at 50% 40%, var(--purple) 0 12.7deg, var(--ray) 12.86deg 25.56deg, var(--purple) 25.71deg); }
+.found { display: flex; justify-content: space-between; }
+.found img { flex: 0 1 60px; min-width: 0; height: 62px; object-fit: contain; }
+.found img:nth-child(odd) { rotate: -4deg; }
+.found img:nth-child(even) { rotate: 4deg; }
+.scanning.waiting .found img { opacity: 0; }
+.bar { height: 6px; margin: 11px 0 6px; border-radius: 3px; background: #ffffff40; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 9%; border-radius: 3px; background: var(--lime); }
+.scanning small { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.scanning small b { font-weight: inherit; }
+.menu { position: relative; padding: 12px 12px 11px; background: #fff; color: #000; font-size: 16px; font-weight: 400; }
+.menu > i { position: absolute; right: 13px; top: 20px; padding: 7px 13px; border-radius: 18px 18px 5px; background: #0070e8; color: #fff; font-style: normal; font-size: 15px; line-height: 1.3; }
+.list { position: relative; width: 158px; background: #fff; padding: 5px 0; border-radius: 17px; box-shadow: 0 2px 14px #1a0f2e2e; }
+.list span { display: flex; align-items: center; gap: 11px; height: 32px; padding: 0 13px; }
+.list span::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: #d9d9de; }
+.list span:last-child { height: 38px; margin: 2px 5px 0; padding: 0 8px; border-radius: 13px; font-weight: 700; box-shadow: inset 0 0 0 3px var(--purple); }
+.list span:last-child::before { content: none; }
+.list img { width: 24px; height: 24px; border-radius: 6px; margin-left: -1px; }
+.write { display: flex; align-items: center; gap: 9px; margin-top: 11px; }
+.write b { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e9e9eb; box-shadow: 0 0 0 3px var(--purple); text-align: center; font-size: 24px; font-weight: 400; line-height: 31px; }
+.write span { flex: 1; padding: 4px 14px; border: 1px solid #d1d1d6; border-radius: 17px; color: #8e8e93; }
 
 /* A phone: the store pictures' frame */
 .phone {
@@ -186,7 +224,13 @@ footer a { display: inline-block; padding: 8px 13px; }
   .hero { margin-top: -60px; padding: 104px 0 72px; }
   .pair, .hero .pair { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .lead { font-size: 23px; }
-  .demo .words { font-size: 20px; }
+  .pair.how { align-items: end; }
+  .steps { gap: 34px; }
+  .steps h3 img { height: 30px; }
+  .card { max-width: 380px; }
+  /* The path turns to the phone, which covers its end. */
+  .steps li:last-child::after { left: 288px; right: -190px; top: 13px; bottom: auto; border-left: 0; border-top: 4px dotted var(--purple); }
+  .how .phone { z-index: 1; margin-bottom: -36px; }
   .thread { height: 274px; }
   .sticker img { height: 112px; }
   .points { gap: 34px; }
@@ -353,6 +397,30 @@ footer a { display: inline-block; padding: 8px 13px; }
   show("Favorites");
   thread.scrollTop = thread.scrollHeight;
 
+  // MARK: The scan: stickers turn up as photos are looked at, once, when it comes on screen
+
+  const scanning = document.querySelector(".scanning");
+  if (!still.matches && scanning.getBoundingClientRect().top > innerHeight) {
+    const count = scanning.querySelector("b"), bar = scanning.querySelector(".bar i"), found = [...scanning.querySelectorAll(".found img")];
+    scanning.classList.add("waiting");
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      const time = 2200;
+      found.forEach((picture, index) => setTimeout(() => {
+        picture.style.opacity = 1;
+        picture.animate([{ transform: "scale(0.3)" }, { transform: "scale(1.15)", offset: 0.65 }, {}], { duration: 300, easing: "ease-out" });
+      }, time * (index + 0.5) / found.length));
+      bar.animate([{ width: "0%" }, {}], { duration: time });
+      const start = performance.now();
+      requestAnimationFrame(function tick(now) {
+        const part = Math.min(1, Math.max(0, (now - start) / time));
+        count.textContent = Math.round(1240 * part).toLocaleString("en-US");
+        if (part < 1) requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 }).observe(scanning);
+  }
+
   // MARK: The expressions
 
   const faces = document.getElementById("faces"), face = faces.querySelector(".face"), dial = faces.querySelector(".dial");
@@ -431,10 +499,33 @@ footer a { display: inline-block; padding: 8px 13px; }
 </section>
 
 <section class="lavender">
-  <div class="wrap pair demo">
-    <div class="words">
-      <h2><img src="art/h-try.svg" alt="Go on, send one"></h2>
-      <p>This is Blep in Messages. Tap a sticker and see what the group chat says.</p>
+  <div class="wrap pair how">
+    <div>
+      <h2><img src="art/h-how.svg" alt="How it works"></h2>
+      <ol class="steps">
+        <li>
+          <h3><img src="art/s-scan.svg" alt="Blep scans your photos"></h3>
+          <p>All by itself, newest first. It sorts the faces by person, too.</p>
+          <div class="card scanning" aria-hidden="true">
+            <div class="found"><img src="art/sam-original.avif" alt=""><img src="art/maya-original.avif" alt=""><img src="art/leo-original.avif" alt=""><img src="art/jess-original.avif" alt=""><img src="art/kai-original.avif" alt=""></div>
+            <div class="bar"><i></i></div>
+            <small>Scanned <b>1,240</b> of 14,000 photos</small>
+          </div>
+        </li>
+        <li>
+          <h3><img src="art/s-land.svg" alt="They show up in Messages"></h3>
+          <p>Tap + in any chat, then Blep.</p>
+          <div class="card menu" aria-hidden="true">
+            <i>Do not ask</i>
+            <div class="list"><span>Photos</span><span>Stickers</span><span><img src="art/icon.avif" alt="">Blep</span></div>
+            <div class="write"><b>+</b><span>iMessage</span></div>
+          </div>
+        </li>
+        <li>
+          <h3><img src="art/s-send.svg" alt="Tap one to send it"></h3>
+          <p>Go on, this one works.</p>
+        </li>
+      </ol>
     </div>
     <div class="phone" id="demo">
       <div class="chat">
@@ -463,7 +554,7 @@ footer a { display: inline-block; padding: 8px 13px; }
     <h2><img src="art/h-yours.svg" alt="Yours will be funnier" loading="lazy"></h2>
     <p>These people are made up. The ones in your photos aren’t.</p>
     <a class="button violet" data-get="bottom" href="https://testflight.apple.com/join/uZQunZCj">Install Blep</a>
-    <p class="small">It comes through TestFlight, Apple’s app for trying apps early. <a href="support.html#install">How that works</a></p>
+    <p class="small">It comes through TestFlight, Apple’s app for trying apps early. <a href="support.html#install">How to install it</a></p>
   </div>
 </section>
 
