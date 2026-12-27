@@ -4,28 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blep: turn your friends into stickers</title>
-<meta name="description" content="Blep finds the faces in your photos and turns them into stickers for Messages. Your photos never leave your iPhone.">
-<meta name="apple-itunes-app" content="app-id=6841285728">
+<meta name="description" content="Blep finds the faces in your photos and makes stickers you can send in Messages. Your photos stay on your iPhone.">
+<!-- For friends and family for now, so search engines are asked to stay away. When Blep is on the App Store: take the
+     robots line out here and in support.html, point the TestFlight links (three here, one in support.html, the QR code in
+     scripts/make-site-art.swift) to https://apps.apple.com/app/id6841285728, and rewrite the #get section. -->
+<meta name="robots" content="noindex">
+<!-- What Messages shows with the link; the addresses have to be whole. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dewalg.github.io/blep/">
+<meta property="og:title" content="Blep: turn your friends into stickers">
+<meta property="og:description" content="Finds the faces in your photos and makes stickers for Messages.">
+<meta property="og:image" content="https://dewalg.github.io/blep/art/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8051f5">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="landing.css">
+<script src="stats.js" defer></script>
+<script src="landing.js" defer></script>
 </head>
 <body>
-<header><img src="icon.png" alt=""><a href="index.html">Blep</a></header>
-<main>
-  <h1>Turn your friends into stickers</h1>
-  <p class="lead">Blep finds the faces in your photos and turns them into stickers for Messages.</p>
-  <div class="faces" aria-hidden="true">
-    <img src="faces/1.png" alt=""><img src="faces/2.png" alt=""><img src="faces/3.png" alt=""><img src="faces/4.png" alt="">
-  </div>
-  <p><a class="button" href="https://apps.apple.com/app/id6841285728">Get Blep on the App Store</a></p>
-  <p class="note">Free, for iPhone 14 and later with iOS 26 or later. It’s a large download, so use Wi-Fi.</p>
 
-  <h2>What it does</h2>
-  <div class="card"><h3>Your whole library</h3><p>Not one photo at a time. Your first stickers appear while Blep is still looking.</p></div>
-  <div class="card"><h3>Sorted by person</h3><p>Everybody gets a page of their own. Give them a name if you like.</p></div>
-  <div class="card"><h3>New expressions</h3><p>Make a face laugh, cry, wink or look shocked.</p></div>
-  <div class="card"><h3>Private</h3><p>Your photos never leave your iPhone. There’s no account and there are no ads. <a href="privacy.html">Privacy policy</a></p></div>
-</main>
-<footer><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="mailto:dewalgupta+blep@gmail.com">Contact</a></footer>
+<section class="hero">
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="art/icon.avif" alt="" width="40" height="40">Blep</a>
+    <a href="support.html">Help</a>
+  </header>
+  <div class="wrap pair">
+    <div class="words">
+      <h1><img src="art/title.svg" alt="Turn your friends into stickers" width="762" height="200"></h1>
+      <p class="lead">Blep finds the faces in your photos and makes stickers you can send in Messages.</p>
+      <div class="act">
+        <a class="button lime" data-get="hero" href="https://testflight.apple.com/join/uZQunZCj">Get Blep</a>
+        <a href="#get">New to TestFlight?</a>
+      </div>
+      <p class="small">Free. Needs an iPhone 14 or newer, with iOS 26 or newer.</p>
+      <div class="scan"><img src="art/qr.svg" alt="QR code that opens Blep in TestFlight" width="116" height="116"><p>On a computer? Point your iPhone’s camera here.</p></div>
+    </div>
+
+    <div class="phone" id="demo">
+      <div class="chat">
+        <span class="avatars" aria-hidden="true"><img src="art/maya-original.avif" alt=""><img src="art/leo-original.avif" alt=""><img src="art/jess-original.avif" alt=""></span>
+        <b>The group chat</b>
+      </div>
+      <div class="thread" role="log" aria-label="Conversation" tabindex="0">
+        <div class="said them"><i>Maya</i><p>How was the haircut?</p></div>
+        <div class="said me"><p>Do not ask</p></div>
+        <div class="said me sticker"><img src="art/sam-angry.avif" alt="Sticker of Sam, angry"></div>
+      </div>
+      <div class="drawer">
+        <div class="strip" role="group" aria-label="People"></div>
+        <p class="tip">Tap a sticker to send it</p>
+        <div class="grid" role="group" aria-label="Stickers">
+          <img src="art/sam-laughing.avif" alt=""><img src="art/maya-heart_eyes.avif" alt=""><img src="art/leo-star_struck.avif" alt=""><img src="art/jess-shocked.avif" alt="">
+          <img src="art/kai-crying.avif" alt=""><img src="art/sam-cool.avif" alt=""><img src="art/maya-kiss.avif" alt=""><img src="art/leo-angry.avif" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lavender">
+  <div class="wrap pair bleeds">
+    <div class="words">
+      <h2><img src="art/h-cutting.svg" alt="Blep does the cutting out" width="584" height="200" loading="lazy"></h2>
+      <p>Let it see your photos and it goes through all of them, newest first. The first stickers show up while it’s still looking.</p>
+      <img class="cutout" src="art/cutout.avif" alt="A photo of someone in sunglasses sticking out their tongue, and the sticker Blep makes of it" width="784" height="440" loading="lazy">
+    </div>
+    <img class="phone screen" src="art/screen-making.avif" alt="Blep making stickers: rows of cut-out faces, with 1,240 of 14,000 photos looked at" width="800" height="1248" loading="lazy">
+  </div>
+</section>
+
+<section class="deep">
+  <img class="loose right" src="art/leo-laughing.avif" alt="" loading="lazy">
+  <div class="wrap pair turned">
+    <div class="words">
+      <h2><img src="art/h-face.svg" alt="Give them a new face" width="455" height="200" loading="lazy"></h2>
+      <p>Pick an emoji and your friend makes that face. Try it on Sam.</p>
+    </div>
+    <div class="faces" id="faces">
+      <div class="stage"><img src="art/sam-original.avif" alt="Sam, no expression added" width="333" height="360"></div>
+      <div class="dial" role="group" aria-label="Expressions"></div>
+    </div>
+  </div>
+</section>
+
+<section class="purple">
+  <div class="wrap pair bleeds">
+    <div class="words">
+      <h2><img src="art/h-page.svg" alt="Everyone gets their own page" width="639" height="200" loading="lazy"></h2>
+      <p>Blep sorts the stickers by person. Give people names, and double-tap your favorites to keep them on top.</p>
+    </div>
+    <img class="phone screen" src="art/screen-person.avif" alt="Sam’s page in Blep: three favorites, then more stickers of Sam" width="800" height="1248" loading="lazy">
+  </div>
+</section>
+
+<section class="lavender">
+  <div class="wrap pair turned">
+    <div class="words">
+      <h2><img src="art/h-privacy.svg" alt="Your photos stay on your iPhone" width="733" height="200" loading="lazy"></h2>
+      <p>Faces are found and cut out on the phone itself. There’s no account and there are no ads.</p>
+      <p>Blep does send anonymous usage counts and crash reports. Never a photo, a face or a name. <a href="privacy.html">Privacy policy</a></p>
+    </div>
+    <div class="lock" aria-hidden="true"><img src="art/lock-left.avif" alt="" loading="lazy"><img src="art/lock-right.avif" alt="" loading="lazy"><span>🔒</span></div>
+  </div>
+</section>
+
+<section class="lime" id="get">
+  <img class="loose" src="art/kai-original.avif" alt="" loading="lazy">
+  <div class="wrap pair">
+    <div class="words">
+      <h2><img src="art/h-get.svg" alt="Try it before it’s out" width="542" height="200" loading="lazy"></h2>
+      <p>Blep isn’t on the App Store yet. Friends and family get it through TestFlight, Apple’s app for trying apps early.</p>
+      <ol>
+        <li><b>Tap Get Blep on your iPhone</b>No TestFlight yet? The page takes you to it. Install it, come back and tap Get Blep again.</li>
+        <li><b>Tap Accept, then Install</b>It’s a big download, so use Wi-Fi.</li>
+        <li><b>Let Blep see your photos</b>Allowing all of them gets you the most stickers. Keep Blep open for the first minute and watch them come in.</li>
+      </ol>
+      <a class="button violet" data-get="steps" href="https://testflight.apple.com/join/uZQunZCj">Get Blep</a>
+    </div>
+    <div class="aside">
+      <div class="bunch" aria-hidden="true"><img src="art/maya-laughing.avif" alt="" loading="lazy"><img src="art/leo-star_struck.avif" alt="" loading="lazy"><img src="art/jess-wink.avif" alt="" loading="lazy"></div>
+      <p><b>Something odd, or an idea?</b> Take a screenshot in Blep and share it as beta feedback, or <a href="mailto:dewalgupta+blep@gmail.com">send an email</a>.</p>
+      <p><b>On Android?</b> Blep won’t run, but you’ll still see every sticker people send you.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="mailto:dewalgupta+blep@gmail.com">Contact</a></div></footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Blep's look (Shared/Theme.swift): lavender with dark words, or deep purple with white ones; flat cards with a thick
+/* The help page (index.html has landing.css). Blep's look (Shared/Theme.swift): lavender with dark words, or deep purple with white ones; flat cards with a thick
    outline and a hard shadow. The app's typefaces stay out of the site (their licence, Shared/Fonts/FFL.txt). */
 :root {
   --page: #d4b9fd; --text: #1a0f2e; --quiet: #47098c; --card: #ffffff; --edge: #47098c; --shadow: #47098c;
@@ -28,21 +28,3 @@ h3 { font-size: 1.1rem; font-weight: 800; margin: 0 0 0.25em; }
 p { margin: 0 0 1em; max-width: 60ch; }
 .lead { font-size: 1.25rem; }
 a { color: var(--link); }
-.faces { display: flex; justify-content: center; margin: 28px 0 8px; }
-.faces img { width: 24%; max-width: 180px; height: auto; margin: 0 -1.5%; }
-.faces img:nth-child(odd) { transform: rotate(-6deg); }
-.faces img:nth-child(even) { transform: rotate(5deg) translateY(10px); }
-.button {
-  display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 800;
-  padding: 14px 26px; border-radius: 999px; border: 2.5px solid var(--edge); box-shadow: 3px 4px 0 var(--shadow);
-}
-.button:active { transform: translate(3px, 4px); box-shadow: none; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.note { color: var(--quiet); font-size: 0.95rem; margin-top: 1em; }
-.card {
-  background: var(--card); border: 2.5px solid var(--edge); border-radius: 20px; box-shadow: 3px 4px 0 var(--shadow);
-  padding: 18px 20px; margin: 0 0 18px;
-}
-.card p:last-child { margin-bottom: 0; }
-footer { margin-top: 56px; font-size: 0.95rem; }
-footer a { margin-right: 18px; }
