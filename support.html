@@ -6,8 +6,71 @@
 <title>Blep Help</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
-<script src="stats.js" defer></script>
+<style>
+/* The help page (index.html has landing.css). Blep's look (Shared/Theme.swift): lavender with dark words, or deep purple with white ones; flat cards with a thick
+   outline and a hard shadow. The app's typefaces stay out of the site (their licence, Shared/Fonts/FFL.txt). */
+:root {
+  --page: #d4b9fd; --text: #1a0f2e; --quiet: #47098c; --card: #ffffff; --edge: #47098c; --shadow: #47098c;
+  --accent: #8051f5; --on-accent: #ffffff; --link: #47098c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #47098c; --text: #ffffff; --quiet: #d4b9fd; --card: #5e1fab; --edge: #ffffff; --shadow: #1a0f2e;
+    --accent: #a1f01a; --on-accent: #1a0f2e; --link: #a1f01a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--text);
+  font: 500 18px/1.5 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+}
+main, header, footer { max-width: 760px; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 12px; }
+header img { width: 44px; height: 44px; border-radius: 10px; display: block; }
+header a { color: var(--text); text-decoration: none; font-weight: 800; font-size: 22px; }
+h1 { font-size: clamp(2.4rem, 9vw, 4.2rem); line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; margin: 0.7em 0 0.35em; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 800; margin: 2.2em 0 0.7em; }
+h3 { font-size: 1.1rem; font-weight: 800; margin: 0 0 0.25em; }
+p { margin: 0 0 1em; max-width: 60ch; }
+.lead { font-size: 1.25rem; }
+a { color: var(--link); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.note { color: var(--quiet); font-size: 0.95rem; margin-top: 1em; }
+.card {
+  background: var(--card); border: 2.5px solid var(--edge); border-radius: 20px; box-shadow: 3px 4px 0 var(--shadow);
+  padding: 18px 20px; margin: 0 0 18px;
+}
+.card p:last-child { margin-bottom: 0; }
+footer { margin-top: 56px; font-size: 0.95rem; }
+footer a { margin-right: 18px; }
+ol { margin: 0 0 1em; padding-left: 1.3em; }
+li { margin: 0 0 0.5em; }
+</style>
+<script type="module">
+// Counts visits with TelemetryDeck: the page, where the visitor came from, and taps on Install Blep. No cookies and nothing
+// kept in the browser; TelemetryDeck tells visitors apart for one day only (privacy.html, "This website").
+// Not in privacy.html: the app shows that page too.
+//
+// The site has its own app in TelemetryDeck, so its visitors are not counted as Blep's users. Empty: nothing is sent.
+(() => {
+  const appID = "";
+  if (!appID) return;
+  const isTestMode = String(["localhost", "127.0.0.1", ""].includes(location.hostname));
+  const send = (type, more = {}) => fetch("https://nom.telemetrydeck.com/v3/w/", {  // docs.telemetrydeck.com/ingest/v3
+    method: "POST", mode: "cors", keepalive: true, headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify({ appID, type, url: location.href, referrer: document.referrer, locale: navigator.language, isTestMode, ...more }),
+  }).catch(() => {});
+  window.blepStats = send;
+  send("pageview");
+  addEventListener("click", event => {
+    const link = event.target.closest?.("[data-get]");
+    if (link) send("Site.getTapped", { from: link.dataset.get });
+  });
+})();
+</script>
 </head>
 <body>
 <header><img src="icon.png" alt=""><a href="index.html">Blep</a></header>
