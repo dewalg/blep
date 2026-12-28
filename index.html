@@ -254,20 +254,19 @@ footer a { display: inline-block; padding: 8px 13px; }
 }
 </style>
 <script type="module">
-// Counts visits with TelemetryDeck: the page, where the visitor came from, and taps on Install Blep. No cookies and nothing
-// kept in the browser; TelemetryDeck tells visitors apart for one day only (privacy.html, "This website").
+// Counts two things with TelemetryDeck: visits to the page, and taps on Install Blep. No cookies and nothing kept in the
+// browser; TelemetryDeck tells visitors apart for one day only (privacy.html, "This website").
 // Not in privacy.html: the app shows that page too.
-//
-// The site has its own app in TelemetryDeck, so its visitors are not counted as Blep's users. Empty: nothing is sent.
 (() => {
-  const appID = "";
-  if (!appID) return;
-  const isTestMode = String(["localhost", "127.0.0.1", ""].includes(location.hostname));
-  const send = (type, more = {}) => fetch("https://nom.telemetrydeck.com/v3/w/", {  // docs.telemetrydeck.com/ingest/v3
-    method: "POST", mode: "cors", keepalive: true, headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({ appID, type, url: location.href, referrer: document.referrer, locale: navigator.language, isTestMode, ...more }),
-  }).catch(() => {});
-  window.blepStats = send;
+  // The site has its own app in TelemetryDeck, so its visitors are not counted as Blep's users. The namespace is the
+  // account's: the dashboard (tools/funnel) reads both apps from there.
+  const appID = "EDEADB59-F5A8-4604-A9EA-3891E7F1B752", namespace = "com.dgstickerapp";
+  // Our own tries: a local copy, or a browser driven by a script.
+  const isTestMode = String(["localhost", "127.0.0.1", ""].includes(location.hostname) || navigator.webdriver === true);
+  // A beacon still goes out when the tap on Install Blep opens TestFlight at once; as plain text it needs no question to
+  // the server first (telemetrydeck.com/docs/ingest/v3).
+  const send = (type, more = {}) => navigator.sendBeacon?.("https://nom.telemetrydeck.com/v3/w/", JSON.stringify(
+    { appID, namespace, type, url: location.href, referrer: document.referrer, locale: navigator.language, isTestMode, ...more }));
   send("pageview");
   addEventListener("click", event => {
     const link = event.target.closest?.("[data-get]");
@@ -277,7 +276,7 @@ footer a { display: inline-block; padding: 8px 13px; }
 </script>
 <script type="module">
 // The two things to try on the landing page: the expressions, and a conversation to send stickers in. Everything is
-// made up (scripts/make-demo-cast.sh), and nothing typed or tapped here goes anywhere but stats.js's two "tried it" counts.
+// made up (scripts/make-demo-cast.sh), and nothing tapped here goes anywhere.
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const art = name => `art/${name}.avif`;
@@ -286,7 +285,6 @@ footer a { display: inline-block; padding: 8px 13px; }
     element.append(...children);
     return element;
   };
-  const say = (name, more) => window.blepStats?.(name, more);
 
   // RemixEmotions.builtin (StickerCore): the app's reactions, in its order.
   const reactions = {
@@ -352,7 +350,7 @@ footer a { display: inline-block; padding: 8px 13px; }
     const picture = make("img", { src: art(sticker), alt: `Sticker of ${describe(sticker)}` });
     add(make("div", { className: "said me sticker" }, picture));
     fly(tile, picture);
-    if (++sent === 1) say("Site.stickerTapped");
+    sent += 1;
     clearTimeout(answering);
     thread.querySelector(".typing")?.remove();
     answering = setTimeout(() => answer(sticker), 650);
@@ -439,7 +437,6 @@ footer a { display: inline-block; padding: 8px 13px; }
     button.dataset.name = name;
     button.setAttribute("aria-label", nameOf(name).replace("_", " "));
     button.onclick = () => {
-      if (!touched) say("Site.expressionTried");
       touched = true;
       wear(name);
     };
